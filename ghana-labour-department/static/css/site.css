@@ -173,7 +173,8 @@ strong { font-weight: 700; }
 }
 .main-nav a:hover { color: var(--link); background: var(--panel); }
 .main-nav a[aria-current="page"] { color: #fff; background: var(--blue); }
-.header-actions { display: flex; align-items: center; gap: 8px; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.brand { min-width: 0; }
 .menu-btn { display: none; }
 .i-moon { display: none; }
 :root[data-theme="dark"] .i-sun { display: none; }
@@ -189,10 +190,12 @@ strong { font-weight: 700; }
   .main-nav ul.is-open { display: flex; }
   .main-nav a { padding: 12px 14px; font-size: 1.05rem; }
 }
-@media (max-width: 600px) {
-  :root { --header-h: 100px; }
+@media (max-width: 780px) {
   .hide-sm { display: none; }
   .brand-text small { display: none; }
+}
+@media (max-width: 600px) {
+  :root { --header-h: 100px; }
   .brand { gap: 10px; min-width: 0; }
   .brand-text { white-space: normal; }
   .brand-text strong { font-size: .98rem; max-width: 8.5em; }
