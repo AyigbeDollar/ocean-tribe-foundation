@@ -151,7 +151,7 @@ Choose your deployment platform:
 ## 📞 Support Contacts
 
 - **Email**: oceantribefoundation@gmail.com
-- **Phone**: +233 243 110 019, +233 504 991 227, +233 544 297 508
+- **Phone**: +233 247 672 570, +233 504 991 227, +233 544 297 508
 - **Website**: https://oceantribefoundation.org
 
 ## 🎉 Launch Day Checklist

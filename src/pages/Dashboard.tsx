@@ -4,8 +4,9 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Waves, Users, Recycle, Heart, TrendingUp, Calendar, MapPin, ExternalLink } from "lucide-react";
+import { Waves, Recycle, Heart, Calendar, MapPin, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
+import { formatEventDate } from "@/lib/site";
 
 interface UserEvent {
   events: {
@@ -32,12 +33,10 @@ const Dashboard = () => {
   const [userEvents, setUserEvents] = useState<UserEvent[]>([]);
   const [upcomingEvents, setUpcomingEvents] = useState<Event[]>([]);
   const [totalImpact, setTotalImpact] = useState({ events: 0, recycling: 0 });
-  const [userCommunities, setUserCommunities] = useState<number>(0);
 
   useEffect(() => {
     if (user) {
       fetchUserEvents();
-      fetchUserCommunities();
     }
     fetchUpcomingEvents();
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -79,25 +78,6 @@ const Dashboard = () => {
     }
   };
 
-  const fetchUserCommunities = async () => {
-    if (!user) return;
-    
-    try {
-      const { data, error } = await supabase
-        .from('user_communities')
-        .select('community_id')
-        .eq('user_id', user.id);
-
-      if (error) throw error;
-      
-      // Count unique communities the user has joined
-      const uniqueCommunities = new Set(data?.map(uc => uc.community_id) || []);
-      setUserCommunities(uniqueCommunities.size);
-    } catch (error) {
-      console.error('Error fetching user communities:', error);
-    }
-  };
-
   const fetchUpcomingEvents = async () => {
     try {
       const { data, error } = await supabase
@@ -128,7 +108,7 @@ const Dashboard = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <div className="grid sm:grid-cols-2 gap-6 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
@@ -144,22 +124,6 @@ const Dashboard = () => {
             </CardContent>
           </Card>
 
-          <Card className="cursor-pointer hover:shadow-lg transition-shadow">
-            <Link to="/communities">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">
-                  Community
-                </CardTitle>
-                <Users className="h-4 w-4 text-purple-600" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{userCommunities}</div>
-                <p className="text-xs text-muted-foreground">
-                  Communities joined
-                </p>
-              </CardContent>
-            </Link>
-          </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -196,7 +160,7 @@ const Dashboard = () => {
                     <div>
                       <p className="text-sm font-medium">Joined {userEvent.events?.title}</p>
                       <p className="text-xs text-muted-foreground">
-                        {new Date(userEvent.events?.event_date).toLocaleDateString()}
+                        {userEvent.events?.event_date && formatEventDate(userEvent.events.event_date, false)}
                       </p>
                     </div>
                   </div>
@@ -233,13 +197,7 @@ const Dashboard = () => {
                         <p className="text-sm font-medium">{event.title}</p>
                         <div className="flex items-center space-x-1 text-xs text-muted-foreground">
                           <Calendar className="h-3 w-3" />
-                          <span>{new Date(event.event_date).toLocaleDateString('en-US', {
-                            weekday: 'short',
-                            month: 'short',
-                            day: 'numeric',
-                            hour: '2-digit',
-                            minute: '2-digit'
-                          })}</span>
+                          <span>{formatEventDate(event.event_date)}</span>
                         </div>
                         {event.location && (
                           <div className="flex items-center space-x-1 text-xs text-muted-foreground mt-1">

@@ -203,7 +203,7 @@ const UserManagement = () => {
                         </div>
                       </TableCell>
                       <TableCell>
-                        {new Date(user.created_at).toLocaleDateString()}
+                        {new Date(user.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                       </TableCell>
                       <TableCell>
                         <Button

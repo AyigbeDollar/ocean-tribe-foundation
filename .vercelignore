@@ -1,0 +1,8 @@
+%USERPROFILE%
+node_modules
+dist
+.claude
+.netlify
+.git
+.env
+.env.local
