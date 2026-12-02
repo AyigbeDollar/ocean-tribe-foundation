@@ -29,6 +29,7 @@
     "youtube": "",
     "whatsappChannel": ""
   },
+  "lmiPortalUrl": "https://lmi-platform-eight.vercel.app",
   "glmisLinks": {
     "home": "https://www.glmis.gov.gh",
     "register": "https://www.glmis.gov.gh/Identity/Account/Register",

@@ -52,7 +52,7 @@ const W = config.minimumWage || {};
 const TOKENS = {
   "{{minWage}}": W.amount, "{{minWageYear}}": W.year, "{{minWageEffective}}": W.effective,
   "{{prevMinWage}}": W.previousAmount, "{{prevMinWageYear}}": W.previousYear, "{{minWageIncrease}}": W.increase,
-  "{{officeHours}}": config.officeHours,
+  "{{officeHours}}": config.officeHours, "{{lmiUrl}}": config.lmiPortalUrl,
   ...Object.fromEntries(Object.entries(config.glmisLinks || {}).map(([k, v]) => [`{{glmis.${k}}}`, v])), "{{prEmail}}": config.prEmail,
   "{{cloName}}": esc(leadership.name), "{{cloTitle}}": esc(leadership.title),
   "{{cloPhoto}}": esc(leadership.photo || "/img/chief-labour-officer-placeholder.svg"), "{{cloPhotoAlt}}": esc(leadership.photoAlt || leadership.name),
@@ -185,6 +185,7 @@ const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity
 const NAV = [
   ["/about", "About"], ["/services", "Services"], ["/workers-rights", "Workers' Rights"],
   ["/employers", "Employers"], ["/glmis", "GLMIS Jobs"], ["/offices", "Offices"], ["/blog", "Blog"], ["/contact", "Contact"],
+  [config.lmiPortalUrl, "LMI Portal", true],
 ];
 const urls = [];
 
@@ -228,7 +229,7 @@ const newsletterBand = (source) => `<section class="section nl-section" aria-lab
 function render({ meta, body, path, outFile }) {
   const canonical = SITE + (path === "/" ? "/" : path);
   const section = "/" + path.split("/")[1];
-  const nav = NAV.map(([href, label]) => `<li><a href="${href}"${href === section || href === path ? ' aria-current="page"' : ""}>${label}</a></li>`).join("");
+  const nav = NAV.map(([href, label, external]) => external ? `<li><a href="${esc(href)}" target="_blank" rel="noopener" data-track="lmi_nav">${label} <svg width="14" height="14" aria-hidden="true"><use href="/img/icons.svg#external"/></svg></a></li>` : `<li><a href="${href}"${href === section || href === path ? ' aria-current="page"' : ""}>${label}</a></li>`).join("");
   const noindex = meta.noindex || path === "/404";
   const crumbs = path !== "/" && !noindex
     ? `<script type="application/ld+json">${JSON.stringify({
